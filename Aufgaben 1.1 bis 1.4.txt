@@ -1,0 +1,68 @@
+1 Workflow, Job, Step
+
+1.1 Begriffe
+Workflow (Pipeline): Der ganze automatisierte Ablauf. Wird durch Trigger (on) gestartet, zum Beispiel durch Push. Ein Workflow besteht aus einem oder mehreren Jobs.
+
+Job: Teil des Workflows, der auf eigenen, frischen Runner läuft (runs-on). Jobs laufen standardmässig parallel. Job = mehreren Steps.
+
+Step: Ein einzelner Befehl (run) oder eine Action (uses) innerhalb eines Jobs. Die Steps eines Jobs laufen immer der Reihe nach.
+
+
+1.2 Success / Failure (3 Jobs nacheinander, je 2 Steps)
+Success: Alle 3 Jobs werden erfolgreich abgeschlossen, das heisst alle 6 Steps enden ohne Fehler.
+Failure: Ein Step schlägt fehl. Die restlichen Steps dieses Jobs laufen dann nicht mehr, und der Job gilt als fehlgeschlagen
+
+
+1.3 Workflow build/test
+yaml
+name: Build and Test
+
+on: [push]
+
+jobs:
+    build_1:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "$GITHUB_JOB"
+
+    build_2:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "$GITHUB_JOB"
+
+    test_1:
+        needs: [build_1, build_2]
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "$GITHUB_JOB"
+
+    test_2:
+        needs: [build_1, build_2]
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "$GITHUB_JOB"
+
+
+1.4 Workflow mit Images
+yaml
+name: Images
+
+on: [push]
+
+jobs:
+    hi_alpine:
+        runs-on: ubuntu-latest
+        container: alpine
+        steps:
+            - run: echo "Hi from alpine"
+
+    hi_busybox:
+        runs-on: ubuntu-latest
+        container: busybox
+        steps:
+            - run: echo "Hi from busybox"
+
+    hi_default:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "Hi from ubuntu runner"
