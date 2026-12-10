@@ -1,0 +1,23 @@
+1.4 Workflow mit Images
+yaml
+name: Images
+
+on: [push]
+
+jobs:
+    hi_alpine:
+        runs-on: ubuntu-latest
+        container: alpine
+        steps:
+            - run: echo "Hi from alpine"
+
+    hi_busybox:
+        runs-on: ubuntu-latest
+        container: busybox
+        steps:
+            - run: echo "Hi from busybox"
+
+    hi_default:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "Hi from ubuntu runner"
